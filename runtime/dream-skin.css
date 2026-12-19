@@ -190,8 +190,12 @@ html[data-dream-skin="active"] aside[data-app-shell-focus-area="right-panel"] {
   background: linear-gradient(var(--nahida-secondary-wash), var(--nahida-secondary-wash)),
     var(--dream-right-panel-art) center / cover no-repeat !important;
 }
-html[data-dream-skin="active"][data-nahida-page="home"] aside[data-app-shell-focus-area="right-panel"] {
+html[data-dream-skin="active"][data-nahida-page="home"] aside[data-app-shell-focus-area="right-panel"],
+html[data-dream-skin="active"] aside[data-app-shell-focus-area="right-panel"]:has([data-codex-terminal]) {
   --nahida-secondary-wash: var(--nahida-wash);
+}
+html[data-dream-skin="active"] aside[data-app-shell-focus-area="right-panel"] [data-codex-terminal] {
+  background-color: transparent !important;
 }
 html[data-dream-skin="active"] [data-ds-part="right-panel"] [data-app-shell-tabs="true"] {
   background-color: var(--nahida-glass) !important;
@@ -222,7 +226,7 @@ html[data-dream-skin="active"] :is([data-ds-part="right-panel"], [data-new-tab-s
 }
 html[data-dream-skin="active"] :is(
   [role="dialog"], [role="menu"], [role="listbox"],
-  [data-radix-popper-content-wrapper]:not(:has(> [role="tooltip"])),
+  [data-radix-popper-content-wrapper]:not(:has(> :is([role="tooltip"], [role="menu"]))),
   [data-composer-overlay-floating-ui], [class~="bg-surface-elevated-secondary"]
 ) {
   --color-surface: var(--nahida-floating);
@@ -362,10 +366,33 @@ html[data-dream-skin="active"][data-nahida-page="settings"] [data-settings-panel
   border-radius: 14px;
   box-shadow: inset 0 0 0 1px var(--dream-line);
 }
-html[data-dream-skin="active"][data-nahida-page="settings"] [data-settings-panel] .bg-surface:is(.sticky, .border-t) {
+html[data-dream-skin="active"][data-nahida-page="settings"] [data-settings-panel] .bg-surface:is(.sticky, .border-t):not([class~="after:from-surface"]) {
   --color-surface: var(--nahida-settings-surface);
   background-color: var(--nahida-settings-surface) !important;
   border-color: var(--dream-line);
+}
+/* Settings toolbars paint a second surface below the sticky row. */
+html[data-dream-skin="active"] [data-settings-panel] .sticky.bg-surface[class~="after:from-surface"],
+html[data-dream-skin="active"] [data-settings-panel] .sticky.bg-surface[class~="after:from-surface"]::after {
+  background: transparent !important;
+}
+html[data-dream-skin="active"] [data-settings-panel] .sticky.bg-surface[class~="after:from-surface"] {
+  backdrop-filter: blur(12px);
+}
+html[data-dream-skin="active"] [data-settings-panel]
+  :is(textarea, input:not([type]), input[type="text"]).bg-primary-soft:enabled {
+  background: color-mix(in srgb, var(--nahida-glass) 72%, transparent) !important;
+  backdrop-filter: blur(14px) saturate(115%);
+  color: var(--dream-text);
+}
+html[data-dream-skin="active"] [data-settings-panel]
+  :is(textarea, input:not([type]), input[type="text"]).bg-primary-soft:enabled:not([aria-invalid="true"]) {
+  border-color: var(--dream-line);
+}
+html[data-dream-skin="active"] [data-settings-panel]
+  :is(textarea, input:not([type]), input[type="text"]).bg-primary-soft:enabled:not([aria-invalid="true"]):focus {
+  border-color: var(--nahida-heading);
+  box-shadow: 0 0 0 3px var(--dream-line);
 }
 html[data-dream-skin="active"][data-nahida-page="settings"] [data-settings-panel]
   [role="switch"][aria-checked="true"]:not(:disabled, [aria-disabled="true"]) > span[data-state="checked"] {

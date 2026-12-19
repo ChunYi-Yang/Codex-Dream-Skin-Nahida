@@ -424,6 +424,7 @@ try {
   </style></head><body>
     <div data-radix-popper-content-wrapper id="rail-tip"><div role="tooltip" class="native-tooltip">Sites</div></div>
     <div data-radix-popper-content-wrapper id="usage-menu"><div role="menu">Usage</div></div>
+    <aside data-app-shell-focus-area="right-panel"><div data-codex-terminal style="background:white"></div></aside>
     <div data-radix-popper-content-wrapper id="usage-tip"><div role="tooltip" class="native-tooltip">Weekly reset</div></div>
   </body></html>`);
   await page.addStyleTag({ content: await fs.readFile("windows/assets/dream-skin.css", "utf8") });
@@ -437,13 +438,18 @@ try {
         radius: style(`${id} > [role="tooltip"]`).borderRadius,
         wrapper: style(id).backgroundColor,
       });
-      return { rail: tooltip("#rail-tip"), usage: tooltip("#usage-tip"), menu: style('[role="menu"]').backgroundColor };
+      return {
+        rail: tooltip("#rail-tip"), usage: tooltip("#usage-tip"), menu: style('[role="menu"]').backgroundColor,
+        wrapper: style("#usage-menu").backgroundColor, terminal: style("[data-codex-terminal]").backgroundColor,
+      };
     }, shell);
     const fill = shell === "light" ? "rgba(247, 250, 239, 0.94)" : "rgba(28, 46, 36, 0.97)";
     const color = shell === "light" ? "rgb(55, 106, 69)" : "rgb(201, 237, 145)";
     assert.deepEqual(tips.rail, { fill, text: color, radius: "16px", wrapper: "rgba(0, 0, 0, 0)" });
     assert.deepEqual(tips.usage, tips.rail);
     assert.equal(tips.menu, fill);
+    assert.equal(tips.wrapper, "rgba(0, 0, 0, 0)");
+    assert.equal(tips.terminal, "rgba(0, 0, 0, 0)");
   }
   console.log(JSON.stringify({ pass: true, portraits, ...result }));
 } finally { await browser.close(); }

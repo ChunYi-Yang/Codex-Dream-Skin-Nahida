@@ -1015,6 +1015,12 @@ try {
     throw 'An invalid packaged-app application ID was accepted.'
   }
   $fakeManifest.Package.Applications.Application[1].Id = 'App'
+  $fakeManifest.Package.Applications.Application += [pscustomobject]@{ Id = 'Skydive'; Executable = 'app/ChatGPT.exe' }
+  $sharedInstall = ConvertTo-DreamSkinCodexInstall -Package $fakePackage -Manifest $fakeManifest
+  if ($sharedInstall.ApplicationId -cne 'App') {
+    throw 'The shared ChatGPT executable did not resolve to App.'
+  }
+  $fakeManifest.Package.Applications.Application = @($fakeManifest.Package.Applications.Application[0..1])
   $fakeManifest.Package.Applications.Application += [pscustomobject]@{ Id = 'Duplicate'; Executable = 'app\ChatGPT.exe' }
   if ($null -ne (ConvertTo-DreamSkinCodexInstall -Package $fakePackage -Manifest $fakeManifest)) {
     throw 'An ambiguous packaged-app manifest was accepted.'

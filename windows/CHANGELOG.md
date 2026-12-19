@@ -1,5 +1,13 @@
 # Windows Changelog
 
+## Unreleased
+
+- Removed square backgrounds behind rounded menus and exposed the right panel wallpaper behind terminal sessions.
+
+- Made sticky settings toolbars transparent and added frosted glass to settings text fields, including Git instructions.
+
+- Fixed startup when the Store package registers both App and Skydive for ChatGPT.exe.
+
 ## 1.1.75 - 2026-07-30
 
 - Prevented the home hero artwork and overlay from being applied to both a legacy DOM path and the injected hero surface, removing the nested duplicate banner on current Codex builds.
